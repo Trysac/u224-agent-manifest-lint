@@ -80,6 +80,12 @@ The CLI accepts one path and `--format {text,json}` (default `text`). It uses `l
 - `LintError(code: Literal["invalid_json", "too_large", "too_deep"], message: str = "")`: string form is `code: message`.
 - `__version__`: `0.1.0`.
 
+## Agent skill
+
+`skill/agent-manifest-lint/` is an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. It guides a coding agent through linting an agent manifest, explaining each finding and narrowing the permissions until the manifest passes. It works on its own: the folder holds the instructions, the manifest format and rule references (AM001 to AM009) and a standard-library script (`scripts/lint_manifest.py`, Python 3.10 or newer, no network access) that applies the same rules as this package; the package does not need to be installed.
+
+To use it, copy the folder into your agent's skills directory (for example `.claude/skills/`) and ask the agent to review the permissions of a manifest. Scope: the manifest format documented above; the skill checks structure and least privilege, not the runtime behaviour of the agent.
+
 ## Why not schema validation alone
 
 A schema can check shapes and field types. This linter also checks relations between grants and tools: every tool permission must be declared by the agent, every agent permission should be used, wildcards and root file-system grants are rejected, sensitive write paths are rejected, and env entries are checked for pasted values.
